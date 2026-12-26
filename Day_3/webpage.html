@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InstaMart Shopping Cart Simulator</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        instamart: {
+                            50: '#fff7ed',
+                            500: '#f97316',
+                            600: '#ea580c',
+                            700: '#c2410c',
+                            brand: '#FF5200',
+                            dark: '#1e1e24'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .code-font { font-family: 'Fira Code', monospace; }
+        @keyframes pulse-subtle {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        .animate-pop {
+            animation: pulse-subtle 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col justify-between">
+
+    <!-- Header / Navbar -->
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="bg-instamart-brand text-white p-2 rounded-xl font-extrabold text-xl flex items-center shadow-md">
+                    ⚡ InstaMart
+                </div>
+                <div class="hidden sm:block">
+                    <span class="text-xs font-semibold text-gray-400 block uppercase tracking-wider">Delivery in</span>
+                    <span class="text-sm font-bold text-gray-800 flex items-center">⏱️ 11 minutes • Home</span>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="bg-instamart-50 border border-orange-200 text-orange-800 px-3 py-1 rounded-full text-xs font-semibold flex items-center gap-1">
+                    <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                    Quick Commerce Python Demo
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Left Column: Visual Cart Interface (Swiggy/Zepto style) -->
+        <div class="lg:col-span-7 flex flex-col space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                <div class="flex items-center justify-between pb-4 border-b border-gray-100">
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900">Your Grocery Cart</h1>
+                        <p class="text-xs text-gray-500">Instant delivery powered by Python backend logic</p>
+                    </div>
+                    <span id="item-count-badge" class="bg-orange-100 text-instamart-brand font-bold px-3 py-1 rounded-full text-xs">3 items</span>
+                </div>
+
+                <!-- Cart Items List -->
+                <div id="cart-items-container" class="divide-y divide-gray-100 my-4 max-h-[360px] overflow-y-auto pr-1">
+                    <!-- Injected via JavaScript -->
+                </div>
+
+                <!-- Action Button Panel -->
+                <div class="pt-4 border-t border-gray-100 bg-instamart-50 -mx-6 -mb-6 p-6 rounded-b-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div>
+                        <div class="text-xs text-gray-500 font-medium">Next Operation Available:</div>
+                        <code class="text-xs bg-white px-2 py-1 rounded border border-orange-200 text-orange-700 font-mono font-bold">Add Rice > </code>
+                    </div>
+                    <button id="append-rice-btn" onclick="appendRice()" class="w-full sm:w-auto bg-instamart-brand hover:bg-orange-600 text-white font-bold px-6 py-3 rounded-xl shadow-lg hover:shadow-xl transition transform active:scale-95 flex items-center justify-center gap-2 cursor-pointer">
+                        <span>🛒 <code class="bg-black/10 px-1 rounded font-mono">Add to Cart</code></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Add / Helper Bar -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 flex items-center justify-between">
+                <div class="text-sm">
+                    <span class="font-semibold text-gray-700">Want to test more?</span>
+                    <p class="text-xs text-gray-500">Reset cart back to default state or add custom items.</p>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="resetCart()" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-semibold rounded-lg transition">Reset Cart</button>
+                    <button onclick="clearCart()" class="px-4 py-2 bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold rounded-lg transition">Clear All</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Live Python Code & Console Log -->
+        <div class="lg:col-span-5 flex flex-col space-y-6">
+            
+            <!-- Live Array State Box -->
+            <div class="bg-slate-900 rounded-2xl shadow-xl overflow-hidden border border-slate-800">
+                <div class="bg-slate-800/80 px-4 py-3 flex items-center justify-between border-b border-slate-700">
+                    <div class="flex items-center space-x-2">
+                        <div class="flex space-x-1.5">
+                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                        </div>
+                        <span class="text-xs text-slate-400 font-mono ml-2">cart_state.py</span>
+                    </div>
+                    <span class="text-[10px] bg-green-500/20 text-green-400 font-mono px-2 py-0.5 rounded border border-green-500/30">Live Sync</span>
+                </div>
+                <div class="p-5 code-font text-sm text-slate-200 overflow-x-auto">
+                    <div class="text-slate-500 text-xs mb-2"># Underlying Python Variable State</div>
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-orange-400">
+                        <span class="text-purple-400">cart</span> = <span id="python-array-display" class="text-green-300">["Milk", "Bread", "Eggs"]</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Terminal Console Log -->
+            <div class="bg-slate-900 rounded-2xl shadow-xl overflow-hidden border border-slate-800 flex-grow flex flex-col">
+                <div class="bg-slate-800/80 px-4 py-3 flex items-center justify-between border-b border-slate-700">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-xs font-semibold text-slate-300">💻 Python Interactive Terminal</span>
+                    </div>
+                    <button onclick="clearConsole()" class="text-[10px] text-slate-400 hover:text-white bg-slate-800 px-2 py-1 rounded transition">Clear Log</button>
+                </div>
+                <div id="console-logs" class="p-4 code-font text-xs text-slate-300 space-y-3 flex-grow overflow-y-auto max-h-[240px] bg-slate-950">
+                    <div class="text-slate-500">&gt;&gt;&gt; cart = ["Milk", "Bread", "Eggs"]</div>
+                    <div class="text-slate-400">&gt;&gt;&gt; print(cart)</div>
+                    <div class="text-green-400 font-semibold">['Milk', 'Bread', 'Eggs']</div>
+                    <div class="text-slate-500 italic">&gt;&gt;&gt; # Waiting for next command (.append())...</div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center text-xs text-gray-500">
+            InstaMart Quick Commerce Practical Demo • Built with Tailwind CSS & Interactive Python Array Logic
+        </div>
+    </footer>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-6 right-6 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-2xl transform translate-y-20 opacity-0 transition-all duration-300 flex items-center gap-3 z-50 border border-slate-800">
+        <span class="text-xl">⚡</span>
+        <div>
+            <div id="toast-title" class="font-bold text-xs text-orange-400">Operation Successful</div>
+            <div id="toast-msg" class="text-xs text-slate-300">cart.append("Rice") executed!</div>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Initial Cart Data matching the prompt
+        let cart = ["Milk", "Bread", "Eggs"];
+        
+        // Item metadata for realistic UI rendering (Icons, Prices)
+        const itemCatalog = {
+            "Milk": { icon: "🥛", price: 32, unit: "500ml", desc: "Fresh Toned Milk" },
+            "Bread": { icon: "🍞", price: 45, unit: "400g", desc: "Whole Wheat Bread" },
+            "Eggs": { icon: "🥚", price: 75, unit: "6 pcs", desc: "Farm Fresh Eggs" },
+            "Rice": { icon: "🍚", price: 85, unit: "1 kg", desc: "Premium Basmati Rice" }
+        };
+
+        function renderCart() {
+            const container = document.getElementById('cart-items-container');
+            const countBadge = document.getElementById('item-count-badge');
+            const pythonDisplay = document.getElementById('python-array-display');
+            
+            // Update badge count
+            countBadge.innerText = `${cart.length} items`;
+
+            // Update Python Array Display string
+            const formattedArray = JSON.stringify(cart).replace(/,/g, ', ');
+            pythonDisplay.innerText = formattedArray;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="py-12 text-center text-gray-400">
+                        <div class="text-4xl mb-2">🛒</div>
+                        <p class="text-sm font-medium">Your cart is empty.</p>
+                        <p class="text-xs text-gray-400 mt-1">Run <code class="text-orange-600 font-mono">cart.append("Rice")</code> to add items.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '';
+            cart.forEach((item, index) => {
+                const meta = itemCatalog[item] || { icon: "📦", price: 50, unit: "1 unit", desc: "Grocery Item" };
+                html += `
+                    <div class="flex items-center justify-between py-3 px-2 hover:bg-gray-50 rounded-xl transition animate-pop">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-12 h-12 bg-orange-50 rounded-xl flex items-center justify-center text-2xl shadow-sm border border-orange-100">
+                                ${meta.icon}
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-gray-900">${item}</h4>
+                                <p class="text-xs text-gray-500">${meta.desc} • <span class="text-orange-600 font-semibold">₹${meta.price}</span> (${meta.unit})</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <span class="text-xs bg-gray-100 text-gray-600 px-2.5 py-1 rounded-md font-mono">Index [${index}]</span>
+                            <button onclick="removeItem(${index})" class="text-gray-400 hover:text-red-500 p-1.5 rounded-lg hover:bg-red-50 transition" title="Remove item">
+                                🗑️
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        function appendRice() {
+            if (cart.includes("Rice")) {
+                showToast("Already in cart", "Rice is already present in cart = " + JSON.stringify(cart));
+                return;
+            }
+
+            // Perform cart.append("Rice")
+            cart.push("Rice");
+            renderCart();
+
+            // Log to terminal console
+            const consoleBox = document.getElementById('console-logs');
+            consoleBox.innerHTML += `
+                <div class="text-slate-500 pt-2 border-t border-slate-800">&gt;&gt;&gt; cart.append("Rice")</div>
+                <div class="text-slate-400">&gt;&gt;&gt; print(cart)</div>
+                <div class="text-green-400 font-semibold">${JSON.stringify(cart)}</div>
+            `;
+            consoleBox.scrollTop = consoleBox.scrollHeight;
+
+            showToast("cart.append(\"Rice\") executed!", "Rice successfully added to cart array.");
+        }
+
+        function removeItem(index) {
+            const removedItem = cart.splice(index, 1)[0];
+            renderCart();
+
+            const consoleBox = document.getElementById('console-logs');
+            consoleBox.innerHTML += `
+                <div class="text-slate-500 pt-2 border-t border-slate-800">&gt;&gt;&gt; cart.pop(${index}) # Removed '${removedItem}'</div>
+                <div class="text-slate-400">&gt;&gt;&gt; print(cart)</div>
+                <div class="text-green-400 font-semibold">${JSON.stringify(cart)}</div>
+            `;
+            consoleBox.scrollTop = consoleBox.scrollHeight;
+
+            showToast("Item Removed", `cart removed '${removedItem}'`);
+        }
+
+        function resetCart() {
+            cart = ["Milk", "Bread", "Eggs"];
+            renderCart();
+
+            const consoleBox = document.getElementById('console-logs');
+            consoleBox.innerHTML += `
+                <div class="text-slate-500 pt-2 border-t border-slate-800">&gt;&gt;&gt; cart = ["Milk", "Bread", "Eggs"] # Reset state</div>
+                <div class="text-green-400 font-semibold">${JSON.stringify(cart)}</div>
+            `;
+            consoleBox.scrollTop = consoleBox.scrollHeight;
+            showToast("Cart Reset", "Restored initial cart items.");
+        }
+
+        function clearCart() {
+            cart = [];
+            renderCart();
+
+            const consoleBox = document.getElementById('console-logs');
+            consoleBox.innerHTML += `
+                <div class="text-slate-500 pt-2 border-t border-slate-800">&gt;&gt;&gt; cart.clear()</div>
+                <div class="text-green-400 font-semibold">[]</div>
+            `;
+            consoleBox.scrollTop = consoleBox.scrollHeight;
+            showToast("Cart Cleared", "All items removed from array.");
+        }
+
+        function clearConsole() {
+            const consoleBox = document.getElementById('console-logs');
+            consoleBox.innerHTML = `
+                <div class="text-slate-500">&gt;&gt;&gt; # Terminal cleared</div>
+                <div class="text-slate-400">&gt;&gt;&gt; print(cart)</div>
+                <div class="text-green-400 font-semibold">${JSON.stringify(cart)}</div>
+            `;
+        }
+
+        function showToast(title, msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-title').innerText = title;
+            document.getElementById('toast-msg').innerText = msg;
+            
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Initial render on load
+        window.onload = function() {
+            renderCart();
+        };
+    </script>
+</body>
+</html>

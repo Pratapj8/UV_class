@@ -1,0 +1,16 @@
+pip install -r requirements.txt
+python app.py
+
+
+Open postman and post: 
+
+visit - http://127.0.0.1:5000/students
+
+{
+    "name": "Rahul",
+    "email": "rahul@gmail.com",
+    "age": 22
+}
+
+check data via id:
+    http://127.0.0.1:5000/students/1

@@ -1,0 +1,13 @@
+git add README.md
+git add .
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/Pratapj8/UV_class.git
+git push -u origin main
+
+git pull origin main
+
+git rm -r --cached /Users/apple/Downloads/UV Technocrats
+git rm -r --cached .
+
+git rm -rf .git

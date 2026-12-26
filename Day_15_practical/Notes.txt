@@ -1,0 +1,69 @@
+create environment:
+    cd Flask_Day15_Practical
+    python -m venv venv
+
+windows- 
+    venv\Scripts\activate
+Mac/Linux - 
+    source venv/bin/activate
+
+Install Flask:
+    python -m pip install flask
+
+Run individual slide applications:
+    cd Slide_01_What_is_Flask
+    python app.py
+
+    cd Slide_02_What_is_Framework
+    python app.py
+
+    cd Slide_09_Routing
+    python app.py
+
+Or select the slide you want to run and execute the python app.py file in that slide's folder,select open inetraged terminal
+
+
+
+Topics:
+
+Slide       What to demonstrate
+
+1           Flask returning a response
+
+2           Flask tools and endpoints
+
+3           Request and response flow
+
+4           Client-server communication
+
+5           GET, POST, PUT, PATCH, DELETE
+
+6           Flask installation
+
+7           First Flask application
+
+8           Running a Flask server
+
+9           Multiple routes
+
+10          Dynamic URLs
+
+11          Different HTTP methods
+
+12          Query parameters
+
+13          Sending JSON using POST
+
+14          Returning JSON
+
+15          HTTP status codes
+
+16          Student Management API
+
+17          Testing with Postman
+
+18          Application architecture
+
+19          Employee Management API
+
+20          Flask concepts recap

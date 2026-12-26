@@ -1,0 +1,19 @@
+
+cd "/Users/apple/Downloads/UV Technocrats/Day_6"
+
+/usr/local/bin/python3.14 -m venv .venv
+
+source .venv/bin/activate
+
+python -m pip install --upgrade pip
+python -m pip install fastapi "uvicorn[standard]"
+
+python -m uvicorn main:app --reload
+
+
+# Run - fastapi dev Day_6/main.py
+http://127.0.0.1:8000
+
+http://127.0.0.1:8000/docs?
+
+Mac : command + c to close the server

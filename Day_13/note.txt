@@ -1,0 +1,2 @@
+Run - python "/Users/apple/Downloads/UV Technocrats/Day_13/connect.py"
+pwd - pratapmango

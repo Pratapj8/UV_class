@@ -1,0 +1,2 @@
+Laptop,55000Mouse,500
+Keyboard,1500
